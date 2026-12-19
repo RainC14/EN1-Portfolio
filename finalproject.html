@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The design process behind a LEGO SPIKE Prime XY plotter that evolved into a dragon-themed claw machine.">
+    <title>Final Project: Dragon Rescue Claw Machine</title>
+    <link rel="stylesheet" href="./finalproject.css">
+</head>
+<body class="final-project-page">
+    <header class="header">
+        <a class="brand" href="./index.html">Rain Chen <span>Engineering Portfolio</span></a>
+        <nav class="navbar" aria-label="Page navigation">
+            <a href="./index.html">Home</a>
+            <a href="#evolution">Design process</a>
+            <a href="#demonstration">Final demonstration</a>
+        </nav>
+    </header>
+
+    <main class="final-project">
+        <section class="project-hero" aria-labelledby="page-title">
+            <div class="hero-copy">
+                <p class="eyebrow">Engineering Design · LEGO SPIKE Prime</p>
+                <h1 id="page-title">Dragon Rescue</h1>
+                <p class="hero-subtitle">From an XY drawing plotter to a child-controlled claw machine</p>
+                <p class="hero-intro">
+                    This project began as a machine that could draw on a large surface. After an early
+                    demonstration showed us that the experience needed to be more engaging for children,
+                    we adapted the plotter into a dragon-themed claw machine.
+                </p>
+                <a class="hero-link" href="#evolution">Explore the design process <span aria-hidden="true">↓</span></a>
+            </div>
+            <figure class="hero-image">
+                <img src="./images/finalproject_14.jpg" alt="The finished Dragon Rescue claw machine and prize area at the final demonstration">
+                <figcaption>The completed machine during its final demonstration.</figcaption>
+            </figure>
+        </section>
+
+        <section class="project-summary" aria-label="Project overview">
+            <div>
+                <span class="summary-label">First version</span>
+                <strong>XY plotter</strong>
+            </div>
+            <div>
+                <span class="summary-label">Final version</span>
+                <strong>Interactive claw machine</strong>
+            </div>
+            <div>
+                <span class="summary-label">Main systems</span>
+                <strong>LEGO SPIKE Prime · extrusion frame · Bluetooth</strong>
+            </div>
+        </section>
+
+        <div class="project-content" id="evolution">
+            <section class="story-section" aria-labelledby="concept-heading">
+                <p class="section-kicker">01 · Initial plans</p>
+                <h2 id="concept-heading">Finding a buildable idea</h2>
+                <p>
+                    My first idea was a six-degree-of-freedom robot arm that could mimic a child’s
+                    movements. I realized that this was beyond our project’s scope, so I simplified the
+                    idea to a robot hand that could draw what a child drew.
+                </p>
+                <p>
+                    We later moved away from the robot hand after researching ways to move a pen. We
+                    looked to Cartesian motion systems used by 3D printers and to mountain-climber trams
+                    for inspiration. Our concept was a square carriage that surrounded extrusion stock,
+                    with wheels running in its channel.
+                </p>
+                <div class="photo-grid planning-photos">
+                    <figure class="photo-card photo-card--diagram">
+                        <img src="./images/finalproject_02.png" alt="Planning diagram comparing Cartesian and CoreXY motion layouts" loading="lazy" decoding="async">
+                        <figcaption>Motion-system layouts considered during planning.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <section class="story-section" aria-labelledby="plotter-heading">
+                <p class="section-kicker">02 · Version 1</p>
+                <h2 id="plotter-heading">Building the XY plotter</h2>
+                <p>
+                    We first made a carriage prototype and tested it on a piece of extrusion stock. Using
+                    a built-in SPIKE Prime motor program, we checked that it could travel along the stock
+                    and move on an incline. After that test, we built two X carriages and one Y carriage.
+                    Each carriage had a motor attached to a wheel and hubs on its sides. Force sensors at
+                    the ends of one X carriage and the Y carriage acted as limit sensors.
+                </p>
+                <p>
+                    We built the frame from extrusion stock and joiners from Nolop and the Bray Lab. Its
+                    range of motion was roughly three feet on the X axis and two feet on the Y axis. Wood
+                    legs raised the frame so the carriages would not touch the ground.
+                </p>
+                <p>
+                    For control, the laptop ran <code>plotter.py</code> and communicated both ways over
+                    Bluetooth with hubs running <code>hub_x1.py</code>, <code>hub_x2.py</code>, and
+                    <code>hub_y.py</code>. We also made a website where a user could draw. The website
+                    converted the drawing to a CSV, which was translated into X and Y coordinates for the
+                    plotter. On the Y carriage, a motor-driven rack-and-pinion linear actuator raised and
+                    lowered the pen. A tuning sequence used the limit sensors and motor angular encoders
+                    to measure the travel from edge to edge.
+                </p>
+                <div class="photo-grid">
+                    <figure class="photo-card">
+                        <img src="./images/finalproject_03.jpg" alt="A team member fitting extrusion stock and carriage parts during the first prototype build" loading="lazy" decoding="async">
+                        <figcaption>Testing a carriage on extrusion stock.</figcaption>
+                    </figure>
+                    <figure class="photo-card">
+                        <img src="./images/finalproject_04.jpg" alt="The early plotter frame with two motorized carriages and a drawing surface" loading="lazy" decoding="async">
+                        <figcaption>Early frame and carriage arrangement.</figcaption>
+                    </figure>
+                    <figure class="photo-card">
+                        <img src="./images/finalproject_05.jpg" alt="Close view of a LEGO SPIKE Prime carriage assembly on the plotter rail" loading="lazy" decoding="async">
+                        <figcaption>Motor and wheel assembly on the rail.</figcaption>
+                    </figure>
+                    <figure class="photo-card">
+                        <img src="./images/finalproject_06.jpg" alt="Two LEGO mechanisms considered for the plotter's pen carriage" loading="lazy" decoding="async">
+                        <figcaption>Pen-carriage mechanism prototypes.</figcaption>
+                    </figure>
+                    <figure class="photo-card">
+                        <img src="./images/finalproject_07.jpg" alt="A compact LEGO carriage assembly with wheels and connected cables" loading="lazy" decoding="async">
+                        <figcaption>Close view of a carriage prototype.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <section class="story-section" aria-labelledby="plotter-video-heading">
+                <p class="section-kicker">Prototype videos</p>
+                <h2 id="plotter-video-heading">Plotter motion and drawing tests</h2>
+                <div class="video-grid">
+                    <article class="video-card">
+                        <h3>Fixed X movement</h3>
+                        <div class="proj-video-container">
+                            <iframe src="https://www.youtube.com/embed/-7GDCeIaQLk?si=hCARsI9JZZhUJ4Nm" title="Fixed X movement test for the XY plotter" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                    </article>
+                    <article class="video-card">
+                        <h3>X movement concept</h3>
+                        <div class="proj-video-container">
+                            <iframe src="https://www.youtube.com/embed/Q0kTuiXVcDc?si=BSk7emDnN4a97DGh" title="XY plotter X movement concept" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                    </article>
+                    <article class="video-card">
+                        <h3>Tram carriage concept</h3>
+                        <div class="proj-video-container">
+                            <iframe src="https://www.youtube.com/embed/bS_CqqfZlCQ?si=rI4BCBSgmT4CKJ9C" title="Tram-inspired carriage concept" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="story-section" aria-labelledby="debug-heading">
+                <p class="section-kicker">03 · Testing and iteration</p>
+                <h2 id="debug-heading">Debugging the plotter</h2>
+                <p>
+                    Our first carriage was too large and had too much side-to-side play, so it could shake
+                    and fall out of place. We made the design more compact and added a two-stud-long slab
+                    to one side. To attach the Y gantry and improve rigidity, we secured its extrusion
+                    stock to the LEGO structure with M3 screws. The frame still flexed, and the two X
+                    carriages could become unsynchronized, so we added a check to resynchronize them when
+                    they moved too far apart.
+                </p>
+                <p>
+                    The plotter struggled with diagonal lines and circles. We identified wheel slippage,
+                    motor overshoot, and friction between the pen and paper as contributing problems. We
+                    changed to a smooth ballpoint pen and adjusted its height. Those changes helped
+                    slightly, but performance was still poor. Because we thought further overshoot
+                    reduction would be difficult with the freely driven wheels and LEGO components, we
+                    also tried a programming change: a Ramer–Douglas–Peucker algorithm to optimize the
+                    drawing-to-position conversion, with more points retained for more curved shapes.
+                    That produced only minor improvement.
+                </p>
+                <div class="video-grid">
+                    <article class="video-card">
+                        <h3>House drawing test</h3>
+                        <div class="proj-video-container">
+                            <iframe src="https://www.youtube.com/embed/J1N7ePPIFlw?si=VJeG4jz0UCV5RuNo" title="House drawing test of the XY plotter" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                    </article>
+                    <article class="video-card">
+                        <h3>Diagonal test</h3>
+                        <div class="proj-video-container">
+                            <iframe src="https://www.youtube.com/embed/moAIT7jC0ig?si=zebDvyRvY3c6bVw_" title="Diagonal drawing test of the XY plotter" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                    </article>
+                    <article class="video-card">
+                        <h3>First test demonstration</h3>
+                        <div class="proj-video-container">
+                            <iframe src="https://www.youtube.com/embed/MeofeHdMloc?si=-9T0MYZ-YPFrzLbg" title="First demonstration of the XY plotter project" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                    </article>
+                </div>
+                <div class="reflection-note">
+                    <h3>What we learned from the first demonstration</h3>
+                    <p>
+                        The children did not find the plotter engaging enough. We had focused on what
+                        seemed exciting to us, rather than designing first for the children we hoped to
+                        entertain. From other projects, we noticed that children enjoyed prizes, hands-on
+                        interaction, and strong themes—features our plotter did not have.
+                    </p>
+                </div>
+            </section>
+
+            <section class="story-section" aria-labelledby="claw-heading">
+                <p class="section-kicker">04 · Version 2</p>
+                <h2 id="claw-heading">Pivoting to a dragon-themed claw machine</h2>
+                <p>
+                    We decided to create a more interactive experience while reusing much of the plotter’s
+                    existing work. The new idea was a giant claw machine that children could control. We
+                    chose a dragon-and-medieval-castle theme, planned to turn the frame into a castle, and
+                    made laser-cut wooden dragon coins to place inside golden eggs as prizes.
+                </p>
+                <div class="photo-grid">
+                    <figure class="photo-card">
+                        <img src="./images/finalproject_08.jpg" alt="The plotter frame adapted to hold a claw mechanism above golden egg prizes" loading="lazy" decoding="async">
+                        <figcaption>Adapting the frame for the claw-machine version.</figcaption>
+                    </figure>
+                    <figure class="photo-card">
+                        <img src="./images/finalproject_09.jpg" alt="A laser-cut wooden token featuring a dragon design" loading="lazy" decoding="async">
+                        <figcaption>Laser-cut dragon coin made for the prizes.</figcaption>
+                    </figure>
+                    <figure class="photo-card">
+                        <img src="./images/finalproject_10.jpg" alt="The claw carriage and frame positioned above golden eggs" loading="lazy" decoding="async">
+                        <figcaption>Claw and prize area during assembly.</figcaption>
+                    </figure>
+                    <figure class="photo-card">
+                        <img src="./images/finalproject_11.jpg" alt="The claw machine frame with its carriage, raised towers, and golden eggs" loading="lazy" decoding="async">
+                        <figcaption>Castle-inspired frame and moving carriage.</figcaption>
+                    </figure>
+                    <figure class="photo-card">
+                        <img src="./images/finalproject_12.jpg" alt="Project team members standing in front of the claw machine at the demonstration" loading="lazy" decoding="async">
+                        <figcaption>Team members beside the machine at the demonstration.</figcaption>
+                    </figure>
+                    <figure class="photo-card">
+                        <img src="./images/finalproject_13.jpg" alt="Project team members posing in front of the claw machine during the demonstration" loading="lazy" decoding="async">
+                        <figcaption>Another view of the team and final project setup.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <section class="story-section" aria-labelledby="controls-heading">
+                <p class="section-kicker">Controls and refinement</p>
+                <h2 id="controls-heading">Reworking the software and claw</h2>
+                <p>
+                    We kept most of the existing code but replaced the laptop program
+                    <code>plotter.py</code> with <code>clawmachine.py</code>, which added manual control
+                    and communication with four hubs. A new <code>hub_dpad.py</code> program ran on the
+                    LEGO hub for a controller with five push sensors: one for lowering and opening the
+                    claw, and four for movement. We also added <code>hub_y_claw.py</code> to replace the
+                    pen toolhead with a motor-driven claw.
+                </p>
+                <p>
+                    We adjusted the claw’s closing angle and added rubber grommets to improve its grip. It
+                    could close and hold large wooden blocks or a phone. We received feedback suggesting
+                    variable speed based on how hard the buttons were pressed. Separately, testers said
+                    that rapid button taps caused delayed, jerky movement. I traced this to
+                    too many Bluetooth commands being sent by rapid D-pad presses. Adding a debounce timer
+                    to ignore inputs arriving over a very short interval resolved the issue and made the
+                    movement feel smoother.
+                </p>
+                <div class="video-grid">
+                    <article class="video-card">
+                        <h3>Wood block claw test</h3>
+                        <div class="proj-video-container">
+                            <iframe src="https://www.youtube.com/embed/aihtPceNznc?si=dBSqthF_T3JyVdZe" title="Claw test lifting a wooden block" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                    </article>
+                    <article class="video-card">
+                        <h3>Claw phone test</h3>
+                        <div class="proj-video-container">
+                            <iframe src="https://www.youtube.com/embed/C4hW0QOpQpE?si=oVlPml7RcWsYHHvU" title="Claw test holding a phone" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                    </article>
+                    <article class="video-card">
+                        <h3>Manual control test</h3>
+                        <div class="proj-video-container">
+                            <iframe src="https://www.youtube.com/embed/og4QLsqPi6s?si=rOMBBkFXwo_cNCXM" title="Manual control test of the claw machine" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="story-section final-demonstration" id="demonstration" aria-labelledby="demonstration-heading">
+                <p class="section-kicker">05 · Final demonstration</p>
+                <h2 id="demonstration-heading">A more engaging experience</h2>
+                <p>
+                    The final demonstration went very well. The children enjoyed the claw machine, and
+                    roughly 25 children came by and used it. One issue was that when the laptop running
+                    the code went to sleep, the whole machine froze. In a future version, I would consider
+                    running the code on a separate hub that acts as the leader instead of relying on the
+                    laptop.
+                </p>
+                <div class="video-card featured-video">
+                    <h3>Final demonstration video</h3>
+                    <div class="proj-video-container">
+                        <iframe src="https://www.youtube.com/embed/Uwx2c5q3Z7E?si=bro7-ILLW-DNkWV5" title="Final Dragon Rescue claw machine demonstration" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </section>
+
+            <section class="closing-reflection" id="reflection" aria-labelledby="reflection-heading">
+                <p class="section-kicker">06 · Reflection</p>
+                <h2 id="reflection-heading">Final comments</h2>
+                <p>
+                    This project was rewarding and consistently challenging. I had the opportunity to
+                    push the LEGO SPIKE Prime system and learned from the first demonstration how
+                    important it is to design around the audience. The project also showed me the value
+                    of iterating quickly and adapting when the first direction is not working.
+                </p>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
